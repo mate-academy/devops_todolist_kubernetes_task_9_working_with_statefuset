@@ -1,6 +1,6 @@
 # Validation Instructions
 Deploy all resources:
-`bash bootstrap.sh`
+`bash .infrastructure/bootstrap.sh`
 
 Verify the MySQL StatefulSet three replicas Secret references probes resource limits and requests and init.sql mount:
 `kubectl describe statefulset mysql -n mysql`
