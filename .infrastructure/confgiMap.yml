@@ -5,3 +5,15 @@ metadata:
   namespace: todoapp
 data:
   PYTHONUNBUFFERED: "1"
+
+---
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-config
+  namespace: mysql
+data:
+  init.sql: |
+    CREATE DATABASE todoapp;
+    GRANT ALL PRIVILEGES ON todoapp.* TO 'todoapp'@'%';
