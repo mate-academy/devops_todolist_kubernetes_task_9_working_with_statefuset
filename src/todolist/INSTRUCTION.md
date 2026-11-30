@@ -13,3 +13,5 @@ Verify Headless Service:
 
 Verify Deployment and database Secret references:
 `kubectl describe deployment todoapp -n todoapp`
+
+`kubectl exec -n todoapp deployment/todoapp -- printenv HOST`
