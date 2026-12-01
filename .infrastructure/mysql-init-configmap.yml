@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  init.sql: |-
+    CREATE DATABASE IF NOT EXISTS shop;
+    USE shop;
+    CREATE TABLE IF NOT EXISTS test (id INT PRIMARY KEY);
+kind: ConfigMap
+metadata:
+  name: mysql-init
+  namespace: mysql
