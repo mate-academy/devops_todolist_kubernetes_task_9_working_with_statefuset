@@ -47,6 +47,9 @@ spec:
             secretKeyRef:
               name: app-secret
               key: SECRET_KEY
+        envFrom:
+        - secretRef:
+            name: db-secret
         ports:
         - containerPort: 8080
         livenessProbe:
