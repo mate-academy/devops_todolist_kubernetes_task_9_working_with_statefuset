@@ -1,9 +1,30 @@
+from unittest.mock import patch
+
 from django.contrib.auth.models import User
+from django.db import OperationalError
+from django.test import TestCase
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 
 from lists.models import TodoList
+
+
+class HealthTests(TestCase):
+    def test_liveness_does_not_require_database(self):
+        with patch("api.views.connection.cursor", side_effect=OperationalError):
+            response = self.client.get(reverse("api:health"))
+        self.assertEqual(response.status_code, 200)
+
+    def test_readiness_checks_database(self):
+        with self.assertNumQueries(1):
+            response = self.client.get(reverse("api:ready"))
+        self.assertEqual(response.status_code, 200)
+
+    def test_readiness_fails_when_database_is_unavailable(self):
+        with patch("api.views.connection.cursor", side_effect=OperationalError):
+            response = self.client.get(reverse("api:ready"))
+        self.assertEqual(response.status_code, 503)
 
 
 class UserTests(APITestCase):
