@@ -29,6 +29,8 @@ You can now browse the [API](http://localhost:8000/api/) or start on the [landin
 
 ## Task
 
+See [INSTRUCTION.md](INSTRUCTION.md) for deployment and validation of the solution.
+
 Create a Kubernetes manifest for a pod that will contain a ToDo app container:
 
 1. Fork this repository.
