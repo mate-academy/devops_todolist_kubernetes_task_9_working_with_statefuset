@@ -10,5 +10,5 @@ data:
     USE app_db;
     CREATE TABLE counter (
         id INT AUTO_INCREMENT PRIMARY KEY,
-        value INT
+        `counter_value` INT
     );
