@@ -7,17 +7,20 @@ least 4 CPUs and 6 GiB of memory for the three-node cluster and three MySQL
 instances. Run these commands from the repository root:
 
 ```bash
+export CLUSTER_NAME="${CLUSTER_NAME:-todoapp}"
 chmod +x bootstrap.sh
 ./bootstrap.sh
-kubectl config use-context kind-todoapp
+kubectl config use-context "kind-${CLUSTER_NAME}"
 ```
 
 The script creates the cluster from `cluster.yml`, builds the app image, loads
 it into every kind node, creates both namespaces and Secrets, generates the
 `mysql-init` ConfigMap from `.infrastructure/init.sql`, then deploys MySQL and
 the app in order. It waits for both workloads. Subsequent runs reuse the
-cluster and rebuild/restart the app. Use `CLUSTER_NAME=another-name ./bootstrap.sh`
-to choose another cluster name (port 30007 must be free).
+cluster and rebuild/restart the app. To choose another cluster name, run
+`export CLUSTER_NAME=another-name` before the commands above (port 30007 must be
+free). Keep this variable set to the selected name for validation and cleanup;
+if you open a new terminal, export the same name again before continuing.
 
 The committed Secret values are local exercise credentials. The MySQL user and
 password must match `USER` and `PASSWORD` in the app Secret; `NAME` and
@@ -114,7 +117,7 @@ The Django development server is used for this local exercise.
 ## Cleanup
 
 ```bash
-kind delete cluster --name todoapp
+kind delete cluster --name "$CLUSTER_NAME"
 ```
 
 This removes the exercise cluster and all its database data.
