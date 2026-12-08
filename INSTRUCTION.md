@@ -15,7 +15,7 @@ bash bootstrap.sh
 
 Or manually step by step:
 ```bash
-kind create cluster --config cluster.yml
+kind create cluster --config .infrastructure/cluster.yml
 
 # MySQL namespace and resources
 kubectl apply -f .infrastructure/mysql-namespace.yml
@@ -85,7 +85,7 @@ Expected output:
 ```
 DB_NAME=app_db
 DB_USER=app_user
-DB_PASSWORD=1234
+DB_PASSWORD=<password>
 DB_HOST=mysql-0.mysql.mysql.svc.cluster.local
 ```
 

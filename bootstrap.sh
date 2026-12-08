@@ -1,5 +1,5 @@
 #!/bin/bash
-kind create cluster --config cluster.yml
+kind create cluster --config .infrastructure/cluster.yml
 
 # MySQL namespace and resources
 kubectl apply -f .infrastructure/mysql-namespace.yml
