@@ -1,14 +1,4 @@
           env:
-            - name: PYTHONUNBUFFERED
-              valueFrom:
-                configMapKeyRef:
-                  name: todoapp-config
-                  key: PYTHONUNBUFFERED
-            - name: SECRET_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: todoapp-secret
-                  key: SECRET_KEY
             - name: NAME
               valueFrom:
                 secretKeyRef:
