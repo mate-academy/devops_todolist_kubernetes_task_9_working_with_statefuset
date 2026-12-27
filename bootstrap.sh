@@ -1,5 +1,9 @@
 #!/bin/bash
 set -e
+# Create the kind cluster if it does not exist
+if ! kind get clusters | grep -q "^kind$"; then
+  kind create cluster --config cluster.yml
+fi
 
 # MySQL
 kubectl apply -f .infrastructure/mysql-namespace.yml

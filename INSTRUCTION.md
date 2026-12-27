@@ -1,7 +1,7 @@
 # MySQL StatefulSet for the ToDo app
 
 ## 1. Deploy
-
+Docker, `kind` and `kubectl` must be installed.
 Run from the root of the repository:
 
 ```bash
